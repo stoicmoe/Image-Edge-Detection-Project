@@ -31,20 +31,21 @@ package edge_pkg is
     -- >>> THE IMAGE UNDER TEST (shown when SW2..SW0 = 000) <<<
     -- Edit these 100 numbers to test any image, then recompile.
     -- Rows top to bottom = row 0..9, columns left to right = col 0..9.
-    -- Default: the PDF example, a line from (1,2) to (1,8).
-    -- Expected display: 1 2 _ _ 1 8
+    -- Now: a vertical line from (3,6) to (8,6).
+    -- Expected display: _ 3 6 8 _ 6
+    -- (The original PDF example was a line from (1,2) to (1,8).)
     -- =========================================================================
     constant TEST_IMAGE : int_image_t := (
         --  c0   c1   c2   c3   c4   c5   c6   c7   c8   c9
         (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r0
-        (    0,   0, 255, 255, 255, 255, 255, 255, 255,   0 ),   -- r1
+        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r1
         (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r2
-        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r3
-        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r4
-        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r5
-        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r6
-        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r7
-        (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 ),   -- r8
+        (    0,   0,   0,   0,   0,   0, 255,   0,   0,   0 ),   -- r3
+        (    0,   0,   0,   0,   0,   0, 255,   0,   0,   0 ),   -- r4
+        (    0,   0,   0,   0,   0,   0, 255,   0,   0,   0 ),   -- r5
+        (    0,   0,   0,   0,   0,   0, 255,   0,   0,   0 ),   -- r6
+        (    0,   0,   0,   0,   0,   0, 255,   0,   0,   0 ),   -- r7
+        (    0,   0,   0,   0,   0,   0, 255,   0,   0,   0 ),   -- r8
         (    0,   0,   0,   0,   0,   0,   0,   0,   0,   0 )    -- r9
     );
 

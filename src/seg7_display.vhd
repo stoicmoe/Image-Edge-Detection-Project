@@ -5,7 +5,9 @@
 -- Bit order: hexN(0)=a (1)=b (2)=c (3)=d (4)=e (5)=f (6)=g (7)=DP
 --
 --      HEX5  HEX4  HEX3  HEX2  HEX1  HEX0
---       sr    sc    _     _     er    ec         e.g.  1 2 _ _ 1 8
+--       _     sr    sc    er    _     ec         e.g.  _ 1 2 1 _ 8
+-- HEX5 and HEX1 are always blank: on our board HEX5 has a dead middle
+-- segment and HEX1 a dead bottom segment.
 -- Purely combinational.
 -- =============================================================================
 library ieee;
@@ -52,14 +54,14 @@ begin
             hex5 <= SEG_BLANK;  hex4 <= SEG_BLANK;  hex3 <= SEG_BLANK;
             hex2 <= SEG_BLANK;  hex1 <= SEG_BLANK;  hex0 <= SEG_BLANK;
         elsif valid = '0' then
-            hex5 <= SEG_DASH;   hex4 <= SEG_DASH;   hex3 <= SEG_DASH;
-            hex2 <= SEG_DASH;   hex1 <= SEG_DASH;   hex0 <= SEG_DASH;
+            hex5 <= SEG_BLANK;  hex4 <= SEG_DASH;   hex3 <= SEG_DASH;
+            hex2 <= SEG_DASH;   hex1 <= SEG_BLANK;  hex0 <= SEG_DASH;
         else
-            hex5 <= digit(start_row);
-            hex4 <= digit(start_col);
-            hex3 <= SEG_BLANK;
-            hex2 <= SEG_BLANK;
-            hex1 <= digit(end_row);
+            hex5 <= SEG_BLANK;
+            hex4 <= digit(start_row);
+            hex3 <= digit(start_col);
+            hex2 <= digit(end_row);
+            hex1 <= SEG_BLANK;
             hex0 <= digit(end_col);
         end if;
     end process;

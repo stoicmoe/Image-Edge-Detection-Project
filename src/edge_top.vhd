@@ -7,7 +7,7 @@
 --   KEY(0)        : reset              (push button, active-low)
 --   KEY(1)        : run again          (push button, active-low)
 --   SW(2..0)      : image select, 000 = TEST_IMAGE (changing it re-runs)
---   HEX5..HEX0    : start_row start_col _ _ end_row end_col
+--   HEX5..HEX0    : _ start_row start_col end_row _ end_col  ("_ - - - _ -" = no line)
 --   LEDR(0) done | LEDR(1) busy | LEDR(2) line found | LEDR(9..7) image no.
 --
 -- Data path
